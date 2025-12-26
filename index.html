@@ -1,0 +1,870 @@
+1 <!DOCTYPE html>
+
+2 <html lang="en">
+
+3 <head>
+
+4     <meta charset="UTF-8">
+
+5     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+6     <title>🎂 Happy Birthday! 🎂</title>
+
+7     <style>
+
+8         @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap');
+
+9
+
+10         * {
+
+11             margin: 0;
+
+12             padding: 0;
+
+13             box-sizing: border-box;
+
+14         }
+
+15
+
+16         body {
+
+17             min-height: 100vh;
+
+18             background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+
+19             font-family: 'Quicksand', sans-serif;
+
+20             overflow-x: hidden;
+
+21             display: flex;
+
+22             flex-direction: column;
+
+23             align-items: center;
+
+24             padding: 20px;
+
+25         }
+
+26
+
+27         /* Floating Hearts */
+
+28         .heart {
+
+29             position: fixed;
+
+30             font-size: 20px;
+
+31             animation: floatUp 4s ease-in infinite;
+
+32             opacity: 0;
+
+33         }
+
+34
+
+35         @keyframes floatUp {
+
+36             0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+
+37             10% { opacity: 1; }
+
+38             90% { opacity: 1; }
+
+39             100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+
+40         }
+
+41
+
+42         /* Confetti */
+
+43         .confetti {
+
+44             position: fixed;
+
+45             width: 10px;
+
+46             height: 10px;
+
+47             animation: confettiFall 3s ease-in-out infinite;
+
+48         }
+
+49
+
+50         @keyframes confettiFall {
+
+51             0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+
+52             100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+
+53         }
+
+54
+
+55         /* Main Title */
+
+56         .title-container {
+
+57             text-align: center;
+
+58             margin: 30px 0;
+
+59             animation: bounceIn 1s ease-out;
+
+60         }
+
+61
+
+62         @keyframes bounceIn {
+
+63             0% { transform: scale(0); }
+
+64             50% { transform: scale(1.2); }
+
+65             100% { transform: scale(1); }
+
+66         }
+
+67
+
+68         .title {
+
+69             font-family: 'Pacifico', cursive;
+
+70             font-size: 3.5em;
+
+71             color: #ff6b6b;
+
+72             text-shadow: 3px 3px 0 #fff, 5px 5px 10px rgba(0,0,0,0.1);
+
+73             animation: rainbow 3s ease infinite;
+
+74         }
+
+75
+
+76         @keyframes rainbow {
+
+77             0%, 100% { color: #ff6b6b; }
+
+78             25% { color: #feca57; }
+
+79             50% { color: #48dbfb; }
+
+80             75% { color: #ff9ff3; }
+
+81         }
+
+82
+
+83         .emoji-dance {
+
+84             font-size: 2.5em;
+
+85             display: inline-block;
+
+86             animation: dance 0.5s ease infinite alternate;
+
+87         }
+
+88
+
+89         .emoji-dance:nth-child(2) { animation-delay: 0.1s; }
+
+90         .emoji-dance:nth-child(4) { animation-delay: 0.2s; }
+
+91
+
+92         @keyframes dance {
+
+93             from { transform: translateY(0) rotate(-5deg); }
+
+94             to { transform: translateY(-10px) rotate(5deg); }
+
+95         }
+
+96
+
+97         /* Cake */
+
+98         .cake-container {
+
+99             margin: 20px 0;
+
+100             animation: float 2s ease-in-out infinite;
+
+101         }
+
+102
+
+103         @keyframes float {
+
+104             0%, 100% { transform: translateY(0); }
+
+105             50% { transform: translateY(-15px); }
+
+106         }
+
+107
+
+108         .cake {
+
+109             font-size: 80px;
+
+110             filter: drop-shadow(0 10px 20px rgba(0,0,0,0.2));
+
+111         }
+
+112
+
+113         /* Balloons */
+
+114         .balloons {
+
+115             display: flex;
+
+116             justify-content: center;
+
+117             gap: 10px;
+
+118             margin: 20px 0;
+
+119         }
+
+120
+
+121         .balloon {
+
+122             font-size: 50px;
+
+123             animation: sway 2s ease-in-out infinite;
+
+124         }
+
+125
+
+126         .balloon:nth-child(1) { animation-delay: 0s; }
+
+127         .balloon:nth-child(2) { animation-delay: 0.3s; }
+
+128         .balloon:nth-child(3) { animation-delay: 0.6s; }
+
+129         .balloon:nth-child(4) { animation-delay: 0.9s; }
+
+130         .balloon:nth-child(5) { animation-delay: 1.2s; }
+
+131
+
+132         @keyframes sway {
+
+133             0%, 100% { transform: rotate(-10deg) translateY(0); }
+
+134             50% { transform: rotate(10deg) translateY(-20px); }
+
+135         }
+
+136
+
+137         /* Letter Box */
+
+138         .letter-container {
+
+139             background: white;
+
+140             border-radius: 20px;
+
+141             padding: 30px;
+
+142             max-width: 500px;
+
+143             margin: 20px;
+
+144             box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+
+145             animation: slideUp 1s ease-out 0.5s both;
+
+146             position: relative;
+
+147             overflow: hidden;
+
+148         }
+
+149
+
+150         .letter-container::before {
+
+151             content: '';
+
+152             position: absolute;
+
+153             top: 0;
+
+154             left: 0;
+
+155             right: 0;
+
+156             height: 8px;
+
+157             background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3, #ff6b6b);
+
+158             background-size: 200% 100%;
+
+159             animation: shimmer 2s linear infinite;
+
+160         }
+
+161
+
+162         @keyframes shimmer {
+
+163             0% { background-position: 0% 0%; }
+
+164             100% { background-position: 200% 0%; }
+
+165         }
+
+166
+
+167         @keyframes slideUp {
+
+168             from { transform: translateY(50px); opacity: 0; }
+
+169             to { transform: translateY(0); opacity: 1; }
+
+170         }
+
+171
+
+172         .letter-header {
+
+173             font-family: 'Pacifico', cursive;
+
+174             font-size: 1.8em;
+
+175             color: #ff6b6b;
+
+176             text-align: center;
+
+177             margin-bottom: 20px;
+
+178         }
+
+179
+
+180         .letter-content {
+
+181             color: #555;
+
+182             line-height: 1.8;
+
+183             font-size: 1.1em;
+
+184             text-align: center;
+
+185         }
+
+186
+
+187         .letter-content p {
+
+188             margin: 15px 0;
+
+189         }
+
+190
+
+191         .signature {
+
+192             font-family: 'Pacifico', cursive;
+
+193             font-size: 1.5em;
+
+194             color: #ff9ff3;
+
+195             text-align: right;
+
+196             margin-top: 20px;
+
+197         }
+
+198
+
+199         /* Quote Box */
+
+200         .quote-container {
+
+201             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+202             border-radius: 20px;
+
+203             padding: 25px;
+
+204             max-width: 450px;
+
+205             margin: 20px;
+
+206             color: white;
+
+207             text-align: center;
+
+208             animation: pulse 2s ease-in-out infinite;
+
+209         }
+
+210
+
+211         @keyframes pulse {
+
+212             0%, 100% { transform: scale(1); box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); }
+
+213             50% { transform: scale(1.02); box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6); }
+
+214         }
+
+215
+
+216         .quote {
+
+217             font-size: 1.3em;
+
+218             font-style: italic;
+
+219             line-height: 1.6;
+
+220         }
+
+221
+
+222         .quote::before, .quote::after {
+
+223             content: '"';
+
+224             font-size: 1.5em;
+
+225             color: #feca57;
+
+226         }
+
+227
+
+228         /* Stars */
+
+229         .stars {
+
+230             display: flex;
+
+231             justify-content: center;
+
+232             gap: 5px;
+
+233             margin: 15px 0;
+
+234         }
+
+235
+
+236         .star {
+
+237             font-size: 25px;
+
+238             animation: twinkle 1s ease-in-out infinite;
+
+239         }
+
+240
+
+241         .star:nth-child(1) { animation-delay: 0s; }
+
+242         .star:nth-child(2) { animation-delay: 0.2s; }
+
+243         .star:nth-child(3) { animation-delay: 0.4s; }
+
+244         .star:nth-child(4) { animation-delay: 0.6s; }
+
+245         .star:nth-child(5) { animation-delay: 0.8s; }
+
+246
+
+247         @keyframes twinkle {
+
+248             0%, 100% { opacity: 1; transform: scale(1); }
+
+249             50% { opacity: 0.5; transform: scale(0.8); }
+
+250         }
+
+251
+
+252         /* Button */
+
+253         .wish-btn {
+
+254             background: linear-gradient(135deg, #ff6b6b, #feca57);
+
+255             border: none;
+
+256             padding: 15px 40px;
+
+257             font-size: 1.2em;
+
+258             font-family: 'Quicksand', sans-serif;
+
+259             font-weight: 600;
+
+260             color: white;
+
+261             border-radius: 50px;
+
+262             cursor: pointer;
+
+263             margin: 20px;
+
+264             transition: all 0.3s ease;
+
+265             box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+
+266         }
+
+267
+
+268         .wish-btn:hover {
+
+269             transform: translateY(-5px) scale(1.05);
+
+270             box-shadow: 0 15px 30px rgba(255, 107, 107, 0.5);
+
+271         }
+
+272
+
+273         .wish-btn:active {
+
+274             transform: scale(0.95);
+
+275         }
+
+276
+
+277         /* Footer */
+
+278         .footer {
+
+279             margin-top: 30px;
+
+280             font-size: 2em;
+
+281             animation: bounce 1s ease infinite;
+
+282         }
+
+283
+
+284         @keyframes bounce {
+
+285             0%, 100% { transform: translateY(0); }
+
+286             50% { transform: translateY(-15px); }
+
+287         }
+
+288
+
+289         /* Credits */
+
+290         .credits {
+
+291             margin-top: 20px;
+
+292             font-size: 0.9em;
+
+293             color: #ff6b6b;
+
+294             opacity: 0.8;
+
+295         }
+
+296     </style>
+
+297 </head>
+
+298 <body>
+
+299     <!-- Floating Elements Container -->
+
+300     <div id="floating-elements"></div>
+
+301
+
+302     <!-- Title -->
+
+303     <div class="title-container">
+
+304         <span class="emoji-dance">🎈</span>
+
+305         <span class="title">Happy Birthday!</span>
+
+306         <span class="emoji-dance">🎈</span>
+
+307     </div>
+
+308
+
+309     <!-- Balloons -->
+
+310     <div class="balloons">
+
+311         <span class="balloon">🎈</span>
+
+312         <span class="balloon">🎀</span>
+
+313         <span class="balloon">🎈</span>
+
+314         <span class="balloon">🎁</span>
+
+315         <span class="balloon">🎈</span>
+
+316     </div>
+
+317
+
+318     <!-- Cake -->
+
+319     <div class="cake-container">
+
+320         <span class="cake">🎂</span>
+
+321     </div>
+
+322
+
+323     <!-- Stars -->
+
+324     <div class="stars">
+
+325         <span class="star">⭐</span>
+
+326         <span class="star">✨</span>
+
+327         <span class="star">🌟</span>
+
+328         <span class="star">✨</span>
+
+329         <span class="star">⭐</span>
+
+330     </div>
+
+331
+
+332     <!-- Birthday Letter -->
+
+333     <div class="letter-container">
+
+334         <div class="letter-header">💌 A Special Letter For You 💌</div>
+
+335         <div class="letter-content">
+
+336             <p>🌸 Dear Birthday Star, 🌸</p>
+
+337             <p>Today is YOUR special day! 🎉</p>
+
+338             <p>May your day be filled with endless joy,
+
+339             beautiful surprises, and all the love
+
+340             your heart can hold! 💖</p>
+
+341             <p>You deserve all the happiness in the world.
+
+342             Thank you for being such an amazing person
+
+343             and for making everyone's life brighter! ☀️</p>
+
+344             <p>Here's to another year of adventures,
+
+345             laughter, and beautiful memories! 🦋</p>
+
+346         </div>
+
+347         <div class="signature">With lots of love! 💕</div>
+
+348     </div>
+
+349
+
+350     <!-- Quote Box -->
+
+351     <div class="quote-container">
+
+352         <p class="quote" id="quote">Count your life by smiles, not tears. Count your age by friends, not years!</p>
+
+353     </div>
+
+354
+
+355     <!-- Button -->
+
+356     <button class="wish-btn" onclick="changeQuote()">✨ Get Another Quote ✨</button>
+
+357
+
+358     <!-- Footer -->
+
+359     <div class="footer">
+
+360         🎊🥳🎊
+
+361     </div>
+
+362
+
+363     <div class="credits">Made with 💖</div>
+
+364
+
+365     <script>
+
+366         // Birthday Quotes Array
+
+367         const quotes = [
+
+368             "Count your life by smiles, not tears. Count your age by friends, not years!",
+
+369             "May your birthday be the start of a year filled with good luck, good health, and much happiness!",
+
+370             "Birthdays are nature's way of telling us to eat more cake! 🍰",
+
+371             "You're not getting older, you're getting more awesome!",
+
+372             "Today you are you, that is truer than true. There is no one alive who is youer than you!",
+
+373             "Wishing you a day filled with love and cheer, because you're a wonderful person all year!",
+
+374             "May all your birthday wishes come true! ✨",
+
+375             "Another adventure-filled year awaits you. Welcome it by saying yes to every opportunity!",
+
+376             "Age is merely the number of years the world has been enjoying you! 🌍💖",
+
+377             "Here's to a bright, healthy, and exciting future! 🌈"
+
+378         ];
+
+379
+
+380         let currentQuote = 0;
+
+381
+
+382         function changeQuote() {
+
+383             currentQuote = (currentQuote + 1) % quotes.length;
+
+384             const quoteElement = document.getElementById('quote');
+
+385             quoteElement.style.opacity = 0;
+
+386             setTimeout(() => {
+
+387                 quoteElement.textContent = quotes[currentQuote];
+
+388                 quoteElement.style.opacity = 1;
+
+389             }, 300);
+
+390
+
+391             // Burst of confetti on click!
+
+392             createConfettiBurst();
+
+393         }
+
+394
+
+395         // Create floating hearts
+
+396         function createHeart() {
+
+397             const heart = document.createElement('div');
+
+398             heart.className = 'heart';
+
+399             heart.innerHTML = ['💖', '💕', '💗', '💓', '🩷'][Math.floor(Math.random() * 5)];
+
+400             heart.style.left = Math.random() * 100 + 'vw';
+
+401             heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+
+402             document.getElementById('floating-elements').appendChild(heart);
+
+403
+
+404             setTimeout(() => heart.remove(), 5000);
+
+405         }
+
+406
+
+407         // Create confetti
+
+408         function createConfetti() {
+
+409             const confetti = document.createElement('div');
+
+410             confetti.className = 'confetti';
+
+411             confetti.style.left = Math.random() * 100 + 'vw';
+
+412             confetti.style.backgroundColor = ['#ff6b6b', '#feca57', '#48dbfb', '#ff9ff3', '#1dd1a1'][Math.floor(Math.random() * 5)];
+
+413             confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+
+414             confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+
+415             document.getElementById('floating-elements').appendChild(confetti);
+
+416
+
+417             setTimeout(() => confetti.remove(), 4000);
+
+418         }
+
+419
+
+420         // Confetti burst effect
+
+421         function createConfettiBurst() {
+
+422             for (let i = 0; i < 20; i++) {
+
+423                 setTimeout(createConfetti, i * 50);
+
+424             }
+
+425         }
+
+426
+
+427         // Initial animations
+
+428         setInterval(createHeart, 800);
+
+429         setInterval(createConfetti, 400);
+
+430
+
+431         // Add transition to quote
+
+432         document.getElementById('quote').style.transition = 'opacity 0.3s ease';
+
+433     </script>
+
+434 </body>
+
+435 </html>
+What wrong with these scripts why I can't run this on sololearn
